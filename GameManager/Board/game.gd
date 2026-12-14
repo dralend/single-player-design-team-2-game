@@ -16,31 +16,23 @@ enum AIDifficulty {
 	HARD
 }
 
-var normal_enemy_pool: Array[String] = [
-	"res://GameManager/Card/Type/humanoid/Dwarf.tres",
-	"res://GameManager/Card/Type/humanoid/Elf(high).tres",
-	"res://GameManager/Card/Type/humanoid/Elf(wild).tres",
-	"res://GameManager/Card/Type/humanoid/Human.tres",
-	"res://GameManager/Card/Type/outsider/Angel.tres"
+# Three distinct five-card enemy decks per combat tier.
+# A single deck is selected randomly per encounter, then shuffled.
+const NORMAL_ENEMY_DECKS: Array[Array] = [
+	["res://GameManager/Card/Type/humanoid/Human.tres", "res://GameManager/Card/Type/humanoid/Dwarf.tres", "res://GameManager/Card/Type/humanoid/Elf(wild).tres", "res://GameManager/Card/Type/vermin/Rats.tres", "res://GameManager/Card/Type/plants/Mandrake.tres"],
+	["res://GameManager/Card/Type/humanoid/Elf(high).tres", "res://GameManager/Card/Type/humanoid/Human.tres", "res://GameManager/Card/Type/vermin/Spider.tres", "res://GameManager/Card/Type/vermin/Birds.tres", "res://GameManager/Card/Type/plants/Myconid.tres"],
+	["res://GameManager/Card/Type/humanoid/Dwarf.tres", "res://GameManager/Card/Type/humanoid/Elf(wild).tres", "res://GameManager/Card/Type/vermin/Insects.tres", "res://GameManager/Card/Type/undead/Skeleton(Normal).tres", "res://GameManager/Card/Type/plants/Pincher.tres"]
 ]
-
-
-var elite_enemy_pool: Array[String] = [
-	"res://GameManager/Card/Type/dragons/RedDragon.tres",
-	"res://GameManager/Card/Type/humanoid/Dwarf.tres",
-	"res://GameManager/Card/Type/monstrosity/Hydra.tres",
-	"res://GameManager/Card/Type/outsider/Angel.tres",
-	"res://GameManager/Card/Type/plants/Mandrake.tres"
+const ELITE_ENEMY_DECKS: Array[Array] = [
+	["res://GameManager/Card/Type/dragons/RedDragon.tres", "res://GameManager/Card/Type/monstrosity/Hydra.tres", "res://GameManager/Card/Type/outsider/Angel.tres", "res://GameManager/Card/Type/plants/Mandrake.tres", "res://GameManager/Card/Type/aberrations/Chitinous.tres"],
+	["res://GameManager/Card/Type/dragons/GreenDragon.tres", "res://GameManager/Card/Type/monstrosity/Manticore.tres", "res://GameManager/Card/Type/outsider/Archfey.tres", "res://GameManager/Card/Type/aberrations/Brainspawn.tres", "res://GameManager/Card/Type/plants/Treefolk.tres"],
+	["res://GameManager/Card/Type/dragons/BlueDragon.tres", "res://GameManager/Card/Type/monstrosity/Gorgon.tres", "res://GameManager/Card/Type/outsider/Devil.tres", "res://GameManager/Card/Type/aberrations/Voidspawn.tres", "res://GameManager/Card/Type/undead/ghast.tres"]
 ]
-
-
-var boss_enemy_pool: Array[String] = [
-	"res://GameManager/Card/Type/dragons/RedDragon.tres",
-	"res://GameManager/Card/Type/dragons/GreenDragon.tres",
-	"res://GameManager/Card/Type/dragons/BlackDragon.tres",
-	"res://GameManager/Card/Type/dragons/BlueDragon.tres",
-	"res://GameManager/Card/Type/monstrosity/Hydra.tres"
-	]
+const BOSS_ENEMY_DECKS: Array[Array] = [
+	["res://GameManager/Card/Type/dragons/BlackDragon.tres", "res://GameManager/Card/Type/dragons/RedDragon.tres", "res://GameManager/Card/Type/monstrosity/Hydra.tres", "res://GameManager/Card/Type/outsider/Devil.tres", "res://GameManager/Card/Type/aberrations/EyeTyrant.tres"],
+	["res://GameManager/Card/Type/dragons/GreenDragon.tres", "res://GameManager/Card/Type/dragons/WhiteDragon.tres", "res://GameManager/Card/Type/monstrosity/Manticore.tres", "res://GameManager/Card/Type/outsider/Archfey.tres", "res://GameManager/Card/Type/undead/DreadedShadow.tres"],
+	["res://GameManager/Card/Type/dragons/BlueDragon.tres", "res://GameManager/Card/Type/monstrosity/WingedWinterWolf.tres", "res://GameManager/Card/Type/outsider/Angel.tres", "res://GameManager/Card/Type/aberrations/Voidspawn.tres", "res://GameManager/Card/Type/undead/Skeleton(Armored).tres"]
+]
 
 var ai_difficulty: AIDifficulty = AIDifficulty.NORMAL
 var difficulty_selected: bool = false
@@ -65,7 +57,7 @@ var board: Array = [
 @onready var continue_button: Button = $UI/ContinueButton
 @onready var audio_manager: Node = get_node("/root/AudioManager")
 @onready var coin_flip_panel: Panel = $CoinFlipPanel
-@onready var coin_label: Label = $CoinFlipPanel/VBoxContainer/CoinLabel
+@onready var coin_label: TextureRect = $CoinFlipPanel/VBoxContainer/CoinLabel
 @onready var coin_result_label: Label = $CoinFlipPanel/VBoxContainer/ResultLabel
 @onready var flip_button: Button = $CoinFlipPanel/VBoxContainer/FlipButton
 @onready var combat_info_label: Label = $UI/VBoxContainer/HBoxContainer/CombatInfoLabel
@@ -242,6 +234,12 @@ func check_direction(card: GameCard, target_position: Vector2i, direction: Strin
 func capture_card(card: GameCard, new_owner: int) -> void:
 	if card == null:
 		return
+	if card.data != null and card.data.rarity == CardData.Rarity.MYTHIC and card.data.mythic_ability in ["celestial_dominion", "undying_return"]:
+		if not card.divine_shield_used:
+			card.divine_shield_used = true
+			print(card.data.card_name, " resisted a capture with ", card.data.mythic_ability)
+			AudioManager.play_sfx("card_capture")
+			return
 	if card.has_mythic_ability("Divine_Shield"):
 		if not card.divine_shield_used:
 			card.divine_shield_used = true
@@ -360,9 +358,18 @@ func end_game() -> void:
 
 
 func _on_continue_button_pressed() -> void:
+	if RunManager.single_game_mode:
+		RunManager.single_game_mode = false
+		RunManager.clear_battle_hand()
+		get_tree().change_scene_to_file("res://menus/PreRun.tscn")
+		return
 	var encounter_complete: bool = (RunManager.encounter_room_id == -1)
 	if encounter_complete:
-		get_tree().change_scene_to_file("res://GameManager/Map/RunMap.tscn")
+		if RunManager.post_boss_shop_available:
+			RunManager.post_boss_shop_available = false
+			get_tree().change_scene_to_file("res://menus/PostBossChoice.tscn")
+		else:
+			get_tree().change_scene_to_file("res://GameManager/Map/RunMap.tscn")
 		return
 	get_tree().reload_current_scene()
 
@@ -477,6 +484,15 @@ func get_side_threat(defense_value: int, attacking_side: String) -> int:
 
 
 func setup_ai_difficulty() -> void:
+	if RunManager.single_game_mode:
+		match RunManager.single_game_difficulty:
+			0:
+				ai_difficulty = AIDifficulty.NORMAL
+			1:
+				ai_difficulty = AIDifficulty.MEDIUM
+			_:
+				ai_difficulty = AIDifficulty.HARD
+		return
 	match RunManager.current_combat_type:
 		"normal":
 			ai_difficulty = AIDifficulty.NORMAL
@@ -647,20 +663,46 @@ func create_player_hand_from_run() -> void:
 		)
 
 
-func get_enemy_pool() -> Array[String]:
+func get_random_enemy_deck() -> Array[String]:
+	var available_decks: Array = []
 	match RunManager.current_combat_type:
 		"elite":
-			return elite_enemy_pool
+			available_decks = ELITE_ENEMY_DECKS
 		"boss":
-			return boss_enemy_pool
+			available_decks = BOSS_ENEMY_DECKS
 		_:
-			return normal_enemy_pool
+			available_decks = NORMAL_ENEMY_DECKS
 
+	if available_decks.is_empty():
+		push_error("No enemy decks configured for combat type: " + RunManager.current_combat_type)
+		return []
+
+	# Pick a fresh deck for this match. Avoid repeating the previous deck
+	# for the same combat tier whenever multiple choices are available.
+	var tier_key: String = RunManager.current_combat_type
+	var previous_index: int = int(RunManager.last_enemy_deck_index.get(tier_key, -1))
+	var candidate_indices: Array[int] = []
+	for deck_index in range(available_decks.size()):
+		if deck_index != previous_index or available_decks.size() <= 1:
+			candidate_indices.append(deck_index)
+	if candidate_indices.is_empty():
+		candidate_indices.append_array(range(available_decks.size()))
+	var selected_index: int = candidate_indices.pick_random()
+	RunManager.last_enemy_deck_index[tier_key] = selected_index
+	var selected_deck: Array = available_decks[selected_index]
+	var deck: Array[String] = []
+	for card_path: Variant in selected_deck:
+		var path: String = str(card_path)
+		if ResourceLoader.exists(path):
+			deck.append(path)
+		else:
+			push_warning("Enemy deck card resource not found: " + path)
+	return deck
 
 func create_enemy_hand() -> void:
 	for child: Node in opponent_hand.get_children():
 		child.queue_free()
-	var pool: Array[String] = get_enemy_pool()
+	var pool: Array[String] = get_random_enemy_deck()
 	var shuffled_pool: Array[String] = pool.duplicate()
 	shuffled_pool.shuffle()
 	var cards_to_create: int = mini(5, shuffled_pool.size())
@@ -742,6 +784,12 @@ func handle_combat_win() -> void:
 
 func handle_combat_loss(_player_score: int, _computer_score: int) -> void:
 	RunManager.consume_combat_buffs()
+	if RunManager.single_game_mode:
+		AudioManager.play_sfx("defeat")
+		result_label.text = "DEFEAT!\n\nThe single game is over."
+		continue_button.text = "RETURN TO MENU"
+		continue_button.show()
+		return
 	if RunManager.has_item("iron_armor"):
 		if not RunManager.iron_armor_used:
 			RunManager.iron_armor_used = true
@@ -755,6 +803,9 @@ func handle_combat_loss(_player_score: int, _computer_score: int) -> void:
 	if RunManager.player_health <= 0:
 		handle_run_defeat()
 		return
+	# Play the defeat cue when the player loses a match but still has health.
+	# A run-ending defeat plays its sound inside handle_run_defeat().
+	AudioManager.play_sfx("defeat")
 	match RunManager.current_combat_type:
 		"boss":
 			result_label.text = ("Boss Match Lost!\n" + "Lost 1 Health\n" + "Boss Wins: " + str(RunManager.encounter_wins) + " / 3")
@@ -781,6 +832,11 @@ func handle_combat_loss(_player_score: int, _computer_score: int) -> void:
 
 func handle_combat_draw() -> void:
 	result_label.text = "Draw!"
+	if RunManager.single_game_mode:
+		result_label.text += "\n\nThe single game is over."
+		continue_button.text = "RETURN TO MENU"
+		continue_button.show()
+		return
 	continue_button.text = "Try Again"
 	continue_button.show()
 
@@ -804,7 +860,85 @@ func update_encounter_progress() -> void:
 	encounter_progress_label.text = ("Wins: " + str(RunManager.encounter_wins) + " / " + str(RunManager.encounter_wins_required))
 
 
+func animate_gold_into_bag(amount: int) -> void:
+	if amount <= 0:
+		return
+	var overlay := Control.new()
+	overlay.name = "GoldRewardAnimation"
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.z_index = 1000
+	add_child(overlay)
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var bag_size := Vector2(150.0, 150.0)
+	var bag_position := Vector2(maxf(12.0, viewport_size.x - bag_size.x - 18.0), 18.0)
+	var bag := TextureRect.new()
+	bag.name = "GoldBagImage"
+	bag.texture = load("res://assets/gold_bag_reward.png") as Texture2D
+	bag.position = bag_position
+	bag.size = bag_size
+	bag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(bag)
+
+	var reward_text := Label.new()
+	reward_text.text = "+" + str(amount) + " GOLD"
+	reward_text.add_theme_font_size_override("font_size", 24)
+	reward_text.add_theme_color_override("font_color", Color(1.0, 0.82, 0.25, 1.0))
+	reward_text.add_theme_color_override("font_shadow_color", Color(0.08, 0.05, 0.01, 1.0))
+	reward_text.add_theme_constant_override("shadow_offset_x", 2)
+	reward_text.add_theme_constant_override("shadow_offset_y", 2)
+	reward_text.position = Vector2(maxf(8.0, viewport_size.x - 205.0), bag_position.y + bag_size.y + 2.0)
+	reward_text.size = Vector2(190.0, 38.0)
+	reward_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	overlay.add_child(reward_text)
+
+	# Gold coin images travel from the battle result into the illustrated bag.
+	var start_position := Vector2(viewport_size.x * 0.5 - 20.0, viewport_size.y * 0.55)
+	var coin_count: int = mini(8, maxi(3, int(ceil(float(amount) / 4.0))))
+	for coin_index in range(coin_count):
+		var coin := TextureRect.new()
+		coin.name = "GoldCoin_%d" % coin_index
+		coin.texture = load("res://assets/gold_coin_reward.png") as Texture2D
+		coin.size = Vector2(34.0, 34.0)
+		coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		coin.position = start_position + Vector2(randf_range(-95.0, 95.0), randf_range(-55.0, 55.0))
+		overlay.add_child(coin)
+
+		var target := bag_position + Vector2(740.0, 48.0)
+		var delay: float = float(coin_index) * 0.09
+		var tween := overlay.create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(coin, "position", target, 0.72).set_delay(delay).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		tween.tween_property(coin, "scale", Vector2(0.2, 0.2), 0.72).set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		tween.tween_property(coin, "modulate:a", 0.0, 0.55).set_delay(delay + 0.18)
+		tween.tween_callback(func() -> void:
+			var bag_tween := overlay.create_tween()
+			bag_tween.tween_property(bag, "scale", Vector2(1.08, 1.08), 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			bag_tween.tween_property(bag, "scale", Vector2.ONE, 0.1)
+		).set_delay(delay + 0.72)
+
+	var finish_tween := overlay.create_tween()
+	finish_tween.tween_interval(2.1)
+	finish_tween.tween_property(reward_text, "modulate:a", 0.0, 0.35)
+	finish_tween.tween_property(bag, "modulate:a", 0.0, 0.35)
+	finish_tween.tween_callback(overlay.queue_free)
+
+
 func handle_encounter_complete() -> void:
+	# A standalone game ends after this one completed battle.
+	if RunManager.single_game_mode:
+		var single_reward: int = RunManager.award_enemy_defeat_money()
+		result_label.text = "VICTORY!\n\nGOLD EARNED: +" + str(single_reward) + "\nTOTAL GOLD: " + str(RunManager.reward_points)
+		animate_gold_into_bag(single_reward)
+		RunManager.clear_encounter_progress()
+		RunManager.clear_battle_hand()
+		continue_button.text = "RETURN TO MENU"
+		continue_button.show()
+		return
 	# Award money once when the encounter is fully won.
 	var money_earned: int = RunManager.award_enemy_defeat_money()
 	match RunManager.current_combat_type:
@@ -814,9 +948,17 @@ func handle_encounter_complete() -> void:
 			result_label.text = "Boss Defeated!"
 		_:
 			result_label.text = "Victory!"
-	result_label.text += "\n+" + str(money_earned) + " gold"
+	result_label.text += "\n\nGOLD EARNED: +" + str(money_earned) + "\nTOTAL GOLD: " + str(RunManager.reward_points)
+	animate_gold_into_bag(money_earned)
 	RunManager.complete_selected_room()
+	# Standard and Long runs offer a shop after each non-final boss.
+	RunManager.post_boss_shop_available = (
+		RunManager.current_combat_type == "boss"
+		and RunManager.current_run_length in ["standard", "long"]
+		and not RunManager.is_run_complete()
+	)
 	if RunManager.is_run_complete():
+		RunManager.post_boss_shop_available = false
 		result_label.text = "FINAL BOSS DEFEATED!\nYOU WIN!"
 		RunManager.complete_run_length(RunManager.current_run_length)
 		RunManager.run_won = true
@@ -987,6 +1129,7 @@ func get_card_attack_power(card: GameCard, direction: String, enemy_card: GameCa
 				if RunManager.boss_vengeance_active:
 					power += 2
 	power += get_mythic_attack_bonus(card, enemy_card)
+	power += get_rare_attack_bonus(card, direction, enemy_card)
 	power = maxi(power, 1)
 	return power
 
@@ -1036,6 +1179,8 @@ func get_card_defense_power(card: GameCard, direction: String) -> int:
 		if RunManager.current_combat_type == "boss":
 			if RunManager.boss_special_ability == "fortified_cards":
 				defense += 1
+	defense += get_rare_defense_bonus(card, direction)
+	defense += get_mythic_defense_bonus(card, direction)
 	return defense
 
 
@@ -1196,6 +1341,88 @@ func is_mythic(card: GameCard) -> bool:
 	return card.data.rarity == CardData.Rarity.MYTHIC
 
 
+func get_rare_attack_bonus(card: GameCard, direction: String, enemy_card: GameCard) -> int:
+	if card == null or card.data == null or card.data.rarity != CardData.Rarity.RARE:
+		return 0
+	var ability: String = card.data.rare_ability
+	match ability:
+		"sky_hunter", "screaming_roots", "frost_pounce", "storm_breath", "null_field", "flameheart":
+			return 1 if direction in ["up", "down", "left", "right"] else 0
+		"all_seeing_eye":
+			return 1 if direction == "up" else 0
+		"grave_hunger", "relentless", "web_snare", "spore_cloud":
+			return 1
+		"scavenger", "venomous_bite":
+			if enemy_card != null and enemy_card.data != null and get_card_defense_power(enemy_card, get_opposite_direction(direction)) <= 6:
+				return 1
+		"rattle_strike", "burrowing_charge", "stone_gaze", "colossal_might", "arcane_precision":
+			return 1 if direction in ["up", "down"] else 0
+		"quickstep", "snap_trap", "barbed_tail", "wild_ambush", "fey_glamour":
+			return 1 if direction in ["left", "right"] else 0
+		"fiend", "dreadful_presence", "psychic_assault":
+			if enemy_card != null and enemy_card.data != null:
+				return 1 if get_card_defense_power(enemy_card, get_opposite_direction(direction)) >= 7 else 0
+		"tactical_adaptation":
+			if enemy_card != null and enemy_card.data != null:
+				return 1 if get_card_defense_power(enemy_card, get_opposite_direction(direction)) > card.data.get(direction) else 0
+		"infernal_bargain":
+			return 2 if not card.petrify_used else 0
+		_:
+			return 0
+	return 0
+
+
+func get_rare_defense_bonus(card: GameCard, direction: String) -> int:
+	if card == null or card.data == null or card.data.rarity != CardData.Rarity.RARE:
+		return 0
+	match card.data.rare_ability:
+		"carapace", "bone_aegis", "radiant_guard", "abyssal_scales", "hardened_shell", "regenerative_heads":
+			return 1
+		"ethereal":
+			return 1 if not card.divine_shield_used else 0
+		"spore_cloud", "glacial_hide":
+			return 1 if direction in ["up", "down"] else 0
+		"ancient_bark", "umbral_veil":
+			return 1
+		"hidden_thorn":
+			return 1 if direction == "left" else 0
+		"shieldwall":
+			return 1 if direction in ["left", "right"] else 0
+		"mutable_form":
+			var lowest: int = mini(card.data.up, mini(card.data.right, mini(card.data.down, card.data.left)))
+			match direction:
+				"up": return 1 if card.data.up == lowest else 0
+				"right": return 1 if card.data.right == lowest else 0
+				"down": return 1 if card.data.down == lowest else 0
+				"left": return 1 if card.data.left == lowest else 0
+		_:
+			return 0
+	return 0
+
+
+func get_mythic_defense_bonus(card: GameCard, _direction: String) -> int:
+	if card == null or card.data == null or card.data.rarity != CardData.Rarity.MYTHIC:
+		return 0
+	match card.data.mythic_ability:
+		"eldritch_overmind", "primal_dragonfire":
+			return 1
+		"elder_rootguard":
+			return 2
+		_:
+			return 0
+
+
+func has_adjacent_friendly_card(card: GameCard) -> bool:
+	if card == null:
+		return false
+	var pos: Vector2i = card.board_position
+	for offset: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+		var neighbor: GameCard = get_card_at(pos + offset)
+		if neighbor != null and neighbor.owner_id == card.owner_id:
+			return true
+	return false
+
+
 func get_mythic_attack_bonus(card: GameCard, enemy_card: GameCard) -> int:
 	if card == null:
 		return 0
@@ -1204,6 +1431,14 @@ func get_mythic_attack_bonus(card: GameCard, enemy_card: GameCard) -> int:
 	if card.data.rarity != CardData.Rarity.MYTHIC:
 		return 0
 	match card.data.mythic_ability:
+		"eldritch_overmind", "primal_dragonfire":
+			return 2
+		"heroic_rally", "overwhelming_swarm":
+			return 2 if has_adjacent_friendly_card(card) else 0
+		"apex_predator":
+			if enemy_card != null and enemy_card.data != null:
+				var enemy_power: int = maxi(enemy_card.data.up, maxi(enemy_card.data.right, maxi(enemy_card.data.down, enemy_card.data.left)))
+				return 2 if enemy_power >= 7 else 0
 		"Dragon_Fury":
 			# Dragon Fury gets its bonus when attacking.
 			return 2
@@ -1231,9 +1466,12 @@ func _on_inventory_button_pressed() -> void:
 
 
 func start_coin_flip() -> void:
+	if SettingsManager.auto_coin_flip:
+		start_hidden_coin_flip()
+		return
 	coin_flip_finished = false
 	coin_flip_panel.visible = true
-	coin_label.text = "🪙"
+	# CoinLabel is a TextureRect; its coin image is set in the scene.
 	coin_result_label.text = "WHO GOES FIRST?"
 	flip_button.visible = true
 	flip_button.disabled = false
@@ -1248,13 +1486,11 @@ func _on_flip_button_pressed() -> void:
 	var result: int = randi_range(0, 1)
 	if result == 0:
 		player_goes_first = true
-		coin_label.text = "HEADS"
-		coin_result_label.text = "PLAYER GOES FIRST!"
+		coin_result_label.text = "HEADS — PLAYER GOES FIRST!"
 		RunManager.encounter_coin_flip_done = true
 	else:
 		player_goes_first = false
-		coin_label.text = "TAILS"
-		coin_result_label.text = "COMPUTER GOES FIRST!"
+		coin_result_label.text = "TAILS — COMPUTER GOES FIRST!"
 		RunManager.encounter_coin_flip_done = true
 	await get_tree().create_timer(1.0).timeout
 	finish_coin_flip()

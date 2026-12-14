@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdufa3plkkh6m"]
 
 [ext_resource type="Script" uid="uid://lrfccyfdv45b" path="res://GameManager/Map/rooms/buff/buff_room.gd" id="1_u1bjs"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_q2pyi"]
 
 [node name="BuffRoom" type="Control" unique_id=1141743362]
 layout_mode = 3
@@ -11,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u1bjs")
 
-[node name="Background" type="ColorRect" parent="." unique_id=997053219]
+[node name="Background" type="TextureRect" parent="." unique_id=1865338560]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +20,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.32172796, 0.32172796, 0.32172796, 1)
+texture = ExtResource("2_q2pyi")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1023889633]
 layout_mode = 1

@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://cq7oh1eay8xeu"]
 
 [ext_resource type="Script" uid="uid://dwx28fja7adil" path="res://menus/card_collection.gd" id="1_ytiaq"]
+[ext_resource type="Texture2D" uid="uid://cygj84usvt7g3" path="res://background/wood.png" id="3_yi6q5"]
+[ext_resource type="Texture2D" uid="uid://bcihquu6fqx28" path="res://background/parchment_button.png" id="4_sf0p8"]
+[ext_resource type="Texture2D" uid="uid://b755dt4d6djp8" path="res://background/parchment.png" id="5_pubqf"]
+[ext_resource type="Texture2D" uid="uid://ditp5p2j6pyuj" path="res://background/green.png" id="6_2yo2m"]
+[ext_resource type="Theme" uid="uid://btyopkch1fv3e" path="res://menus/fantasy_menu_theme.tres" id="fantasy_theme"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0btta"]
+texture = ExtResource("4_sf0p8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_634sg"]
+texture = ExtResource("4_sf0p8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_or883"]
+texture = ExtResource("4_sf0p8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1gt5r"]
+texture = ExtResource("4_sf0p8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3jmja"]
+texture = ExtResource("4_sf0p8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4xmoc"]
+texture = ExtResource("4_sf0p8")
 
 [node name="CardCollection" type="Control" unique_id=826248865]
 layout_mode = 3
@@ -9,15 +32,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("fantasy_theme")
 script = ExtResource("1_ytiaq")
 
-[node name="Background" type="ColorRect" parent="." unique_id=347396656]
+[node name="Background" type="TextureRect" parent="." unique_id=1026127091]
+z_index = -9
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_yi6q5")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=3816476]
 layout_mode = 1
@@ -39,22 +70,33 @@ layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=1515435842]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "CARD COLLECTION "
+theme_override_colors/font_color = Color(1, 0.79, 0.38, 1)
+theme_override_font_sizes/font_size = 38
+text = "CARD COLLECTION"
 horizontal_alignment = 3
 
 [node name="CardCountLabel" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=2020738130]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.82, 0.61, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
 
 [node name="DeckBuilderButton" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=1837006812]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 54)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_0btta")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_634sg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_or883")
 text = "BUILD DECK"
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=328538369]
+custom_minimum_size = Vector2(130, 54)
 layout_mode = 2
-text = "Back"
+theme_override_styles/normal = SubResource("StyleBoxTexture_1gt5r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3jmja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4xmoc")
+text = "BACK"
 
 [node name="Separator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1625917673]
 layout_mode = 2
@@ -65,9 +107,27 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CollectionGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=356121844]
-custom_minimum_size = Vector2(900, 0)
+[node name="CollectionContent" type="Control" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1824017752]
 layout_mode = 2
+
+[node name="Background2" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/CollectionContent" unique_id=1649103357]
+z_index = -1
+layout_mode = 0
+offset_right = 1220.0
+offset_bottom = 834.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("5_pubqf")
+expand_mode = 1
+
+[node name="CollectionGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/CollectionContent" unique_id=356121844]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 0
+offset_right = 1220.0
+offset_bottom = 834.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 18
@@ -75,32 +135,66 @@ theme_override_constants/v_separation = 18
 columns = 4
 
 [node name="CardDetailsPanel" type="Panel" parent="." unique_id=839173306]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 0
-offset_left = 1071.0
-offset_top = 332.0
-offset_right = 1264.0
-offset_bottom = 778.0
+custom_minimum_size = Vector2(340, 540)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -412.0
+offset_top = 359.0
+offset_right = -72.0
+offset_bottom = 899.0
+grow_horizontal = 0
 mouse_filter = 2
 
+[node name="TextureRect" type="TextureRect" parent="CardDetailsPanel" unique_id=344423732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_2yo2m")
+expand_mode = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CardDetailsPanel" unique_id=1897737505]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 81.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="SelectedNameLabel" type="Label" parent="CardDetailsPanel/VBoxContainer" unique_id=510114862]
 layout_mode = 2
-text = "name"
+theme_override_colors/font_color = Color(1, 0.79, 0.38, 1)
+theme_override_font_sizes/font_size = 24
+text = "SELECTED CARD"
 
 [node name="SelectedArtwork" type="TextureRect" parent="CardDetailsPanel/VBoxContainer" unique_id=327713064]
-custom_maximum_size = Vector2(160, 220)
+z_index = 11
+custom_minimum_size = Vector2(260, 280)
+custom_maximum_size = Vector2(300, 320)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ValuesLabel" type="Label" parent="CardDetailsPanel/VBoxContainer" unique_id=2047497410]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.63, 1)
+theme_override_font_sizes/font_size = 18
 
 [node name="DescriptionLabel" type="Label" parent="CardDetailsPanel/VBoxContainer" unique_id=1805760475]
 layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 2
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Header/DeckBuilderButton" to="." method="_on_deck_builder_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Header/BackButton" to="." method="_on_back_button_pressed"]

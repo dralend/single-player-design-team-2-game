@@ -1,6 +1,89 @@
 [gd_scene format=3 uid="uid://buscg4frr4nwe"]
 
 [ext_resource type="Script" uid="uid://boug2thc4qihq" path="res://menus/pre_run.gd" id="1_37c4l"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_wapwn"]
+[ext_resource type="Texture2D" uid="uid://bcihquu6fqx28" path="res://background/parchment_button.png" id="4_6sclb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bs6tv"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_668oa"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i17dy"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pva5b"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yym36"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q22a4"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ky1qj"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d68ks"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uk8t7"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_prv2y"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ofimp"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dpp8x"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cfy7y"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ds1u"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5jt2i"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwb8a"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3md8l"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_krt1h"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6abno"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bur5c"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0cpfp"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rqity"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dkgwb"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pw4c5"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t4us5"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_whl80"]
+texture = ExtResource("4_6sclb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4nogt"]
+texture = ExtResource("4_6sclb")
 
 [node name="PreRun" type="Control" unique_id=1883680548]
 layout_mode = 3
@@ -11,13 +94,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_37c4l")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1633337607]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=839680128]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_wapwn")
+expand_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1566666249]
 layout_mode = 1
@@ -40,7 +125,7 @@ grow_vertical = 2
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=1451961706]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.91, 0.8, 1)
 theme_override_font_sizes/font_size = 40
 text = "CHOOSE RUN LENGTH"
 horizontal_alignment = 1
@@ -48,54 +133,134 @@ vertical_alignment = 1
 
 [node name="DescriptionLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=1200251739]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.91, 0.8, 1)
 theme_override_font_sizes/font_size = 30
 text = "Choose how long you want your adventure to be."
 
-[node name="TutorialButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=26513816]
+[node name="SingleGameTitleLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=2127693465]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.91, 0.8, 1)
+theme_override_font_sizes/font_size = 30
+text = "SINGLE GAME"
+horizontal_alignment = 1
+
+[node name="SingleGameDescriptionLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=1001363252]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.91, 0.8, 1)
+text = "Play one battle without starting a room-based run."
+horizontal_alignment = 1
+
+[node name="SingleGameDifficultyRow" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer" unique_id=1605526672]
+layout_mode = 2
+alignment = 1
+
+[node name="SingleGameDifficultyLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/SingleGameDifficultyRow" unique_id=2078484274]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.91, 0.8, 1)
+text = "Difficulty:"
+vertical_alignment = 1
+
+[node name="SingleGameDifficultyOption" type="OptionButton" parent="CenterContainer/Panel/VBoxContainer/SingleGameDifficultyRow" unique_id=1587313787]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_bs6tv")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_668oa")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_i17dy")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_pva5b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yym36")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_q22a4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ky1qj")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_d68ks")
+theme_override_styles/focus = SubResource("StyleBoxTexture_uk8t7")
+alignment = 1
+selected = 1
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Normal"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+
+[node name="SingleGameStartButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=483165631]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_prv2y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ofimp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dpp8x")
+text = "START SINGLE GAME"
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=26513816]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_cfy7y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6ds1u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5jt2i")
 text = "Tutorial"
 
 [node name="EasyButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=1065621846]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_kwb8a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3md8l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_krt1h")
 text = "EASY"
 
 [node name="NormalButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=545262397]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_6abno")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bur5c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0cpfp")
 text = "NORMAL"
 
 [node name="HardButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=747384267]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_rqity")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dkgwb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pw4c5")
 text = "HARD"
 
 [node name="RunInfoLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=518295895]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.91, 0.8, 1)
 theme_override_font_sizes/font_size = 24
 text = "Select a difficulty."
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=2109530494]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_prv2y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ofimp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dpp8x")
 text = "START RUN"
 
 [node name="BackButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=1749512764]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_t4us5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_whl80")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4nogt")
 text = "BACK"
 
+[connection signal="pressed" from="CenterContainer/Panel/VBoxContainer/SingleGameStartButton" to="." method="_on_single_game_start_pressed"]
 [connection signal="pressed" from="CenterContainer/Panel/VBoxContainer/EasyButton" to="." method="_on_easy_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Panel/VBoxContainer/NormalButton" to="." method="_on_normal_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Panel/VBoxContainer/HardButton" to="." method="_on_hard_button_pressed"]

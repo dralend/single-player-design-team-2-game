@@ -3,6 +3,8 @@ extends Control
 @onready var new_run_button: Button = $MenuPanel/VBoxContainer/NewRunButton
 @onready var continue_button: Button = $MenuPanel/VBoxContainer/ContinueButton
 @onready var collection_button: Button = $MenuPanel/VBoxContainer/CollectionButton
+@onready var shop_button: Button = $MenuPanel/VBoxContainer/ShopButton
+@onready var gold_display: Label = $GoldDisplay
 @onready var settings_button: Button = $MenuPanel/VBoxContainer/SettingsButton
 @onready var quit_button: Button = $MenuPanel/VBoxContainer/QuitButton
 @onready var settings_panel: PanelContainer = $SettingsPanel
@@ -14,10 +16,13 @@ extends Control
 @onready var close_button: Button = $SettingsPanel/Panel/MarginContainer/VBoxContainer/CloseButton
 @onready var reset_button: Button = $SettingsPanel/Panel/MarginContainer/VBoxContainer/ResetButton
 @onready var vsync_check_box: CheckBox = $SettingsPanel/Panel/MarginContainer/VBoxContainer/VSyncCheckBox
+@onready var auto_coin_flip_check_box: CheckBox = $SettingsPanel/Panel/MarginContainer/VBoxContainer/AutoCoinFlipCheckBox
+@onready var credit_button: Button = $Panel/VBoxContainer/MarginContainer/CreditButton
 
 
 func _ready() -> void:
 	settings_panel.hide()
+	update_gold_display()
 	setup_resolution_options()
 	update_settings_ui()
 	master_slider.value_changed.connect(_on_master_slider_changed)
@@ -26,12 +31,22 @@ func _ready() -> void:
 	resolution_option.item_selected.connect(_on_resolution_selected)
 	fullscreen_check_box.toggled.connect(_on_fullscreen_toggled)
 	vsync_check_box.toggled.connect(_on_vsync_toggled)
+	auto_coin_flip_check_box.toggled.connect(_on_auto_coin_flip_toggled)
 	close_button.pressed.connect(_on_settings_close_pressed)
 	reset_button.pressed.connect(_on_settings_reset_pressed)
 
 
 func update_continue_button() -> void:
 	continue_button.disabled = not RunManager.run_active
+
+
+func update_gold_display() -> void:
+	if gold_display != null:
+		gold_display.text = "Gold: " + str(RunManager.reward_points)
+
+
+func _on_shop_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menus/Shop.tscn")
 
 
 func _on_new_run_button_pressed() -> void:
@@ -106,12 +121,17 @@ func _on_vsync_toggled(enabled: bool) -> void:
 	SettingsManager.set_vsync(enabled)
 
 
+func _on_auto_coin_flip_toggled(enabled: bool) -> void:
+	SettingsManager.set_auto_coin_flip(enabled)
+
+
 func update_settings_ui() -> void:
 	master_slider.value = SettingsManager.master_volume
 	music_slider.value = SettingsManager.music_volume
 	sfx_slider.value = SettingsManager.sfx_volume
 	fullscreen_check_box.button_pressed = SettingsManager.fullscreen
 	vsync_check_box.button_pressed = SettingsManager.vsync
+	auto_coin_flip_check_box.button_pressed = SettingsManager.auto_coin_flip
 	var resolutions: Array[Vector2i] = [
 		Vector2i(1280, 720),
 		Vector2i(1152, 648),
@@ -123,7 +143,8 @@ func update_settings_ui() -> void:
 		resolution_option.select(current_resolution_index)
 
 
-
+func _on_credit_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menus/credits.tscn")
 
 
 

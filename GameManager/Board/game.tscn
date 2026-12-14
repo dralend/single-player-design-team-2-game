@@ -2,15 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://dmnro40lw3cq8" path="res://GameManager/Board/board_slot.tscn" id="1_1ipnq"]
 [ext_resource type="Script" uid="uid://ps0ncocjuvj1" path="res://GameManager/Board/game.gd" id="1_8uba0"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_lr4ic"]
 [ext_resource type="PackedScene" uid="uid://ppqi1v4d3cp6" path="res://GameManager/Card/card.tscn" id="3_ry4gh"]
 [ext_resource type="Resource" uid="uid://bpmhvg34pyxsx" path="res://GameManager/Card/Type/plants/Pincher.tres" id="3_xxdnd"]
 [ext_resource type="Resource" uid="uid://bfv57woeiaaww" path="res://GameManager/Card/Type/outsider/Angel.tres" id="4_mjqcq"]
 [ext_resource type="Resource" uid="uid://cjinlv1qdvl2f" path="res://GameManager/Card/Type/monstrosity/Manticore.tres" id="4_xskei"]
 [ext_resource type="Resource" uid="uid://d38ttqf7iet6x" path="res://GameManager/Card/Type/humanoid/Human.tres" id="5_dsbpe"]
-[ext_resource type="Resource" uid="uid://b8n3srx6y85fk" path="res://GameManager/Card/Type/aberrations/Abalith.tres" id="6_gpak1"]
+[ext_resource type="Resource" uid="uid://dwduwcspffpnr" path="res://GameManager/Card/Type/aberrations/Brainspawn.tres" id="6_gpak1"]
 [ext_resource type="Resource" uid="uid://pwkhvwft78qe" path="res://GameManager/Card/Type/vermin/Rats.tres" id="6_om1jj"]
 [ext_resource type="Resource" uid="uid://2s5pduvajxcj" path="res://GameManager/Card/Type/undead/Zombie.tres" id="10_mjqcq"]
 [ext_resource type="PackedScene" uid="uid://djgokqx2rcnyc" path="res://menus/PauseMenu.tscn" id="11_v7uax"]
+[ext_resource type="Texture2D" uid="uid://b4f50637rfal5" path="res://background/Gold Coin1.png" id="12_fchye"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fchye"]
 bg_color = Color(1, 0.15134394, 0.10833273, 1)
@@ -27,14 +29,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8uba0")
 
-[node name="background" type="ColorRect" parent="." unique_id=121411933]
+[node name="background" type="TextureRect" parent="." unique_id=1518114109]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.21950102, 0.21950102, 0.21950102, 1)
+texture = ExtResource("2_lr4ic")
+expand_mode = 1
 
 [node name="OpponentHand" type="VBoxContainer" parent="." unique_id=646436207]
 layout_mode = 1
@@ -73,10 +76,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -571.0
+offset_left = -348.0
 offset_top = -347.0
-offset_right = 582.0
-offset_bottom = 349.0
+offset_right = 290.0
+offset_bottom = 402.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -217,9 +220,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 377.0
-offset_top = 781.0
+offset_top = 847.0
 offset_right = 491.0
-offset_bottom = 823.0
+offset_bottom = 889.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
@@ -259,11 +262,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "WHO GOES FIRST?"
 
-[node name="CoinLabel" type="Label" parent="CoinFlipPanel/VBoxContainer" unique_id=1729818552]
+[node name="CoinLabel" type="TextureRect" parent="CoinFlipPanel/VBoxContainer" unique_id=738518741]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "🪙"
-horizontal_alignment = 1
+texture = ExtResource("12_fchye")
+expand_mode = 4
 
 [node name="ResultLabel" type="Label" parent="CoinFlipPanel/VBoxContainer" unique_id=1753169364]
 layout_mode = 2
@@ -272,6 +275,13 @@ theme_override_font_sizes/font_size = 50
 [node name="FlipButton" type="Button" parent="CoinFlipPanel/VBoxContainer" unique_id=281855754]
 layout_mode = 2
 text = "FLIP COIN"
+
+[node name="Container" type="Container" parent="." unique_id=2061337385]
+layout_mode = 0
+offset_left = 940.0
+offset_top = 46.0
+offset_right = 980.0
+offset_bottom = 86.0
 
 [connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/InventoryButton" to="." method="_on_inventory_button_pressed"]
 [connection signal="pressed" from="UI/ContinueButton" to="." method="_on_continue_button_pressed"]

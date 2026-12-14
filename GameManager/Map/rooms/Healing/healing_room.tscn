@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvsxmk5vgnn4u"]
 
 [ext_resource type="Script" uid="uid://k8ieecux046v" path="res://GameManager/Map/rooms/Healing/healing_room.gd" id="1_bh08y"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_lltt4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ai4c"]
 bg_color = Color(0.8666667, 0, 0, 1)
@@ -14,13 +15,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bh08y")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1857854093]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1979162851]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_lltt4")
+expand_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1909554369]
 layout_mode = 1

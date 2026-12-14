@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BuffData" format=3 uid="uid://dxbcpagkopuve"]
 
+[ext_resource type="Texture2D" uid="uid://bkw88yxc7sm63" path="res://GameManager/Map/rooms/buff/art/power surge 1.png" id="1_5rj64"]
 [ext_resource type="Script" uid="uid://dfcreymgldgpq" path="res://GameManager/Map/rooms/buff/buff_data.gd" id="1_kbfg3"]
 
 [resource]
@@ -7,4 +8,5 @@ script = ExtResource("1_kbfg3")
 buff_id = "last_stand"
 buff_name = "last stand"
 description = "If you lose, don't lose HP"
+icon = ExtResource("1_5rj64")
 metadata/_custom_type_script = "uid://dfcreymgldgpq"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dhsqish022r4y"]
+
+[ext_resource type="Texture2D" uid="uid://et5xvsv4g5if" path="res://GameManager/Card/Type/aberrations/art/Chitinous.png" id="1_0os4d"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="1_77mej"]
+
+[resource]
+script = ExtResource("1_77mej")
+card_name = "Chitinous"
+artwork = ExtResource("1_0os4d")
+up = 2
+right = 5
+down = 6
+left = 7
+rare_ability = "hardened_shell"
+rare_description = "Gains +1 defense from every direction."
+mythic_ability = "eldritch_overmind"
+mythic_description = "When attacking, gains +2 power. When defending, gains +1 defense."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

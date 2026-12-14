@@ -1,6 +1,26 @@
 [gd_scene format=3 uid="uid://ctkvixl56g85v"]
 
 [ext_resource type="Script" uid="uid://b6vmk4uc62832" path="res://GameManager/Map/rooms/BonusCache/bonus_cache_room.gd" id="1_t5o6j"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_07awb"]
+[ext_resource type="Texture2D" uid="uid://bcihquu6fqx28" path="res://background/parchment_button.png" id="3_qg76n"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qg76n"]
+texture = ExtResource("3_qg76n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1esy7"]
+texture = ExtResource("3_qg76n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hdpe7"]
+texture = ExtResource("3_qg76n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwvd7"]
+texture = ExtResource("3_qg76n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4e1sn"]
+texture = ExtResource("3_qg76n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wihuw"]
+texture = ExtResource("3_qg76n")
 
 [node name="BonusCacheRoom" type="Control" unique_id=1219379067]
 layout_mode = 3
@@ -11,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t5o6j")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2130931982]
+[node name="Background" type="TextureRect" parent="." unique_id=328493211]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +39,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.38170326, 0.38170323, 0.38170323, 1)
+texture = ExtResource("2_07awb")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=482800769]
 layout_mode = 1
@@ -60,11 +81,17 @@ alignment = 1
 [node name="CardChoice" type="Button" parent="MarginContainer/VBoxContainer/Choices" unique_id=1856677680]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qg76n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1esy7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hdpe7")
 text = "TAKE CARD"
 
 [node name="ItemChoice" type="Button" parent="MarginContainer/VBoxContainer/Choices" unique_id=443368640]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_kwvd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4e1sn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wihuw")
 text = "TAKE ITEM"
 
 [node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=544084631]

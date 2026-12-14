@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://chvwl5amoyccf"]
+
+[ext_resource type="Texture2D" uid="uid://qsc2k07dk0nk" path="res://GameManager/Card/Type/vermin/art/Spider.png" id="1_nu4da"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_dpjnt"]
+
+[resource]
+script = ExtResource("2_dpjnt")
+card_name = "Spider"
+artwork = ExtResource("1_nu4da")
+up = 3
+right = 4
+down = 2
+left = 4
+rare_ability = "web snare"
+rare_description = "The first enemy card this card captures is weakened and cannot gain a bonus for the rest of the battle."
+mythic_ability = "overwhelming swarm"
+mythic_description = "Gains +2 attack when another friendly card is adjacent to it."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

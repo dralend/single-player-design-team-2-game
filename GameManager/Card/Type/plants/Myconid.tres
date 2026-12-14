@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c3xtj8wiwl7pa"]
+
+[ext_resource type="Texture2D" uid="uid://c3f3ov72sjpy7" path="res://GameManager/Card/Type/plants/art/Mycnoid.png" id="1_7nb6m"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_ch44g"]
+
+[resource]
+script = ExtResource("2_ch44g")
+card_name = "Myconid"
+artwork = ExtResource("1_7nb6m")
+up = 4
+right = 5
+down = 7
+left = 3
+rare_ability = "spore cloud"
+rare_description = "Gains +1 defense when attacked from above."
+mythic_ability = "elder rootguard"
+mythic_description = "Gains +2 defense from every direction."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

@@ -256,8 +256,10 @@ func _build_hover_info() -> String:
 
 	match data.rarity:
 		CardData.Rarity.RARE:
-			info += "\n\nRARE CARD BONUS\n+1 to all sides (max 10)"
-			info += "\nRare cards have improved stats."
+			info += "\n\nRARE ABILITY: " + _format_ability_name(data.rare_ability)
+			if not data.rare_description.strip_edges().is_empty():
+				info += "\n" + data.rare_description
+			info += "\nRare cards have +1 to all sides (max 10)."
 		CardData.Rarity.MYTHIC:
 			info += "\n\nMYTHIC CARD BONUS\n+2 to all sides (max 10)"
 			if not data.mythic_ability.strip_edges().is_empty():

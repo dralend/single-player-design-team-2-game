@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dhq05o7ymm7ap"]
+
+[ext_resource type="Texture2D" uid="uid://2yj0sxdvwyfx" path="res://GameManager/Card/Type/monstrosity/art/Winged Winter Wolf.png" id="1_82c2q"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_sow0f"]
+
+[resource]
+script = ExtResource("2_sow0f")
+card_name = "Winged Winter Wolf"
+artwork = ExtResource("1_82c2q")
+up = 6
+right = 4
+down = 6
+left = 5
+rare_ability = "frost pounce"
+rare_description = "Gains +1 attack when attacking upward or from the sides."
+mythic_ability = "apex predator"
+mythic_description = "Gains +2 attack against an enemy whose defending side is 7 or higher."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

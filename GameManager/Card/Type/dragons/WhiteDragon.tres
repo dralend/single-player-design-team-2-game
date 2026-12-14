@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cn8mvc1ihro48"]
+
+[ext_resource type="Texture2D" uid="uid://cev8s5cy4kgkk" path="res://GameManager/Card/Type/dragons/art/White Dragon.png" id="1_h05w2"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_hgkia"]
+
+[resource]
+script = ExtResource("2_hgkia")
+card_name = "White Dragon"
+artwork = ExtResource("1_h05w2")
+up = 8
+right = 6
+down = 5
+left = 6
+rare_ability = "glacial hide"
+rare_description = "Gains +1 defense when attacked from above or below."
+mythic_ability = "primal dragonfire"
+mythic_description = "Gains +2 power on every attack and +1 defense when defending."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

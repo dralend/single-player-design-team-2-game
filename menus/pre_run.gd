@@ -5,19 +5,22 @@ enum RunLength {
 	STANDARD,
 	LONG
 }
-
+@onready var title_label: Label = $CenterContainer/Panel/VBoxContainer/TitleLabel
+@onready var description_label: Label = $CenterContainer/Panel/VBoxContainer/DescriptionLabel
+@onready var tutorial_button: Button = $CenterContainer/Panel/VBoxContainer/TutorialButton
 @onready var easy_button: Button = $CenterContainer/Panel/VBoxContainer/EasyButton
 @onready var normal_button: Button = $CenterContainer/Panel/VBoxContainer/NormalButton
 @onready var hard_button: Button = $CenterContainer/Panel/VBoxContainer/HardButton
 @onready var run_info_label: Label = $CenterContainer/Panel/VBoxContainer/RunInfoLabel
 @onready var start_button: Button = $CenterContainer/Panel/VBoxContainer/StartButton
 @onready var back_button: Button = $CenterContainer/Panel/VBoxContainer/BackButton
-@onready var tutorial_button: Button = $CenterContainer/Panel/VBoxContainer/TutorialButton
 
 var selected_run_length: RunLength = RunLength.SHORT
 
 var selected_encounters: int = 12
 var selected_bosses: int = 2
+@onready var single_game_difficulty_option: OptionButton = $CenterContainer/Panel/VBoxContainer/SingleGameDifficultyRow/SingleGameDifficultyOption
+@onready var single_game_start_button: Button = $CenterContainer/Panel/VBoxContainer/SingleGameStartButton
 
 
 func _ready() -> void:
@@ -128,3 +131,21 @@ func update_difficulty_buttons() -> void:
 
 func _on_tutorial_pressed() -> void:
 	get_tree().change_scene_to_file("res://menus/Tutorial.tscn")
+
+
+func _on_single_game_start_pressed() -> void:
+	RunManager.single_game_mode = true
+	RunManager.single_game_difficulty = single_game_difficulty_option.get_selected_id()
+	RunManager.start_new_run()
+	RunManager.single_game_mode = true
+	RunManager.current_run_length = "single"
+	# Single-game difficulty chooses both AI tier and its matching deck pool.
+	var combat_tier: String = "normal"
+	match RunManager.single_game_difficulty:
+		1:
+			combat_tier = "elite"
+		2:
+			combat_tier = "boss"
+	RunManager.current_combat_type = combat_tier
+	RunManager.start_combat_encounter(-1, combat_tier)
+	get_tree().change_scene_to_file("res://GameManager/ChooseBattleHand.tscn")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cc6nvif8x67v0"]
+
+[ext_resource type="Texture2D" uid="uid://fgadmf3lww2u" path="res://GameManager/Card/Type/outsider/art/Archfay.png" id="1_epa8d"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_ant6c"]
+
+[resource]
+script = ExtResource("2_ant6c")
+card_name = "Archfey"
+artwork = ExtResource("1_epa8d")
+up = 6
+right = 6
+down = 6
+left = 6
+rare_ability = "fey glamour"
+rare_description = "Gains +1 attack when attacking from the left or right."
+mythic_ability = "celestial dominion"
+mythic_description = "The first time this card would be captured, it resists and remains under its owner's control."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

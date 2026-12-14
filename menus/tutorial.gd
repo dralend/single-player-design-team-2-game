@@ -48,6 +48,7 @@ var tutorial_hard_unlocked: bool = false
 @onready var next_button: Button = $MarginContainer/VBoxContainer/ButtonBar/NextButton
 
 
+
 func _ready() -> void:
 	back_button.pressed.connect(_on_back_pressed)
 	skip_button.pressed.connect(_on_skip_pressed)
@@ -87,7 +88,7 @@ func show_page(page: int) -> void:
 func complete_page() -> void:
 	page_completed = true
 	next_button.disabled = false
-	tip_label.text = "✓ Tutorial section complete! Click NEXT to continue."
+	tip_label.text = "✓ Lesson complete! Click NEXT to continue, or BACK to review this lesson."
 
 
 func clear_example() -> void:
@@ -105,8 +106,10 @@ func show_tutorial_1() -> void:
 	title_label.text = "HOW TO PLAY"
 	section_title.text = "1. BASIC CARD RULES"
 	description_label.text = (
-		"Cards have four values. Click each side of the card "
-		+ "to learn what that value does."
+		"Every card has four attack values: TOP, RIGHT, BOTTOM, and LEFT. "
+		+ "When your card touches an enemy card, the numbers on the touching "
+		+ "sides are compared. A higher attacking value can capture the enemy. "
+		+ "Click each numbered side to learn which direction it attacks."
 	)
 	direction_clicked = {
 		"up": false,
@@ -115,7 +118,7 @@ func show_tutorial_1() -> void:
 		"left": false
 	}
 	create_interactive_card()
-	tip_label.text = "Click all four directions to continue."
+	tip_label.text = "STEP 1: Click all four numbered sides. Each side explains its attack direction."
 
 
 func create_interactive_card() -> void:
@@ -201,12 +204,14 @@ func show_tutorial_2() -> void:
 	title_label.text = "HOW TO PLAY"
 	section_title.text = "2. CAPTURING CARDS"
 	description_label.text = (
-		"Click the attacking side to compare it against "
-		+ "the enemy's defending side."
+		"To capture an enemy card, your attacking side must touch one of its sides. "
+		+ "The game compares the two numbers. If your number is higher, you win "
+		+ "the clash and capture that enemy card. In this example, 8 attacks 6, "
+		+ "so your card wins. Press ATTACK to see the result."
 	)
 	capture_completed = false
 	create_capture_training()
-	tip_label.text = "Click ATTACK to perform the comparison."
+	tip_label.text = "STEP 1: Press ATTACK to compare 8 against 6 and see why the enemy is captured."
 
 
 func create_capture_training() -> void:
@@ -262,14 +267,17 @@ func show_tutorial_3() -> void:
 	title_label.text = "HOW TO PLAY"
 	section_title.text = "3. THE 3 × 3 BOARD"
 	description_label.text = (
-		"Cards are placed on a 3 × 3 board. "
-		+ "Click the center space to place your card."
+		"The battle board has 9 spaces arranged in 3 rows and 3 columns. "
+		+ "Players take turns placing cards in empty spaces. A card can attack "
+		+ "neighbors directly above, below, left, or right; diagonal spaces do "
+		+ "not count as touching for normal attacks. First, place your card "
+		+ "in the center space."
 	)
 	board_cards.clear()
 	board_placed_count = 0
 	multiple_capture_completed = false
 	create_training_board()
-	tip_label.text = "Click the CENTER space to place your card."
+	tip_label.text = "STEP 1: Click the center cell. Then watch the example show how neighboring cards can be captured."
 
 
 func create_training_board() -> void:
@@ -310,15 +318,15 @@ func create_training_board() -> void:
 	example_container.add_child(panel)
 
 
-func _on_training_board_cell_pressed(cell: Button, position: Vector2i, instruction: Label) -> void:
+func _on_training_board_cell_pressed(cell: Button, board_position: Vector2i, instruction: Label) -> void:
 	if board_placed_count > 0:
 		return
-	if position != Vector2i(1, 1):
+	if board_position != Vector2i(1, 1):
 		instruction.text = "Try placing your card in the CENTER."
 		return
 	cell.text = "YOU\n7"
 	cell.disabled = true
-	board_cards[position] = "player"
+	board_cards[board_position] = "player"
 	board_placed_count = 1
 	instruction.text = "✓ CARD PLACED!"
 	tip_label.text = (
@@ -326,6 +334,8 @@ func _on_training_board_cell_pressed(cell: Button, position: Vector2i, instructi
 		+ "multiple adjacent cards."
 	)
 	await get_tree().create_timer(0.5).timeout
+	if not is_inside_tree() or current_page != 2:
+		return
 	create_multiple_capture_demo()
 
 
@@ -387,8 +397,11 @@ func show_tutorial_4() -> void:
 	title_label.text = "HOW TO PLAY"
 	section_title.text = "4. BATTLE"
 	description_label.text = (
-		"Choose five cards for your battle hand, then place "
-		+ "cards against the tutorial opponent."
+		"A battle starts with a hand of cards. First choose 5 cards for your hand. "
+		+ "Then select one of your chosen cards and click an empty board space "
+		+ "to play it. Look at the four values before placing a card: try to aim "
+		+ "a high value at a lower enemy value. After your move, the opponent "
+		+ "takes a turn. Follow the prompts to practice choosing, placing, and capturing."
 	)
 	battle_selected_cards.clear()
 	battle_turn = 0
@@ -396,7 +409,7 @@ func show_tutorial_4() -> void:
 	battle_player_cards = 0
 	battle_enemy_cards = 0
 	create_battle_training()
-	tip_label.text = "Choose 5 cards."
+	tip_label.text = "STEP 1: Choose 5 cards. STEP 2: Select a card from your hand. STEP 3: Click an empty board cell and follow the enemy-turn prompt."
 
 
 func create_battle_training() -> void:
@@ -422,7 +435,8 @@ func create_battle_training() -> void:
 	for card_name in card_names:
 		var button := Button.new()
 		button.text = card_name
-		button.custom_minimum_size = Vector2(110, 80)
+		button.custom_minimum_size = Vector2(110, 125)
+		_add_tutorial_card_art(button, card_name)
 		button.pressed.connect(
 			_on_battle_card_selected.bind(
 				card_name,
@@ -442,7 +456,7 @@ func create_battle_training() -> void:
 	for y in range(3):
 		for x in range(3):
 			var cell := Button.new()
-			cell.custom_minimum_size = Vector2(110, 80)
+			cell.custom_minimum_size = Vector2(110, 85)
 			cell.pressed.connect(
 				_on_battle_board_pressed.bind(
 					cell,
@@ -472,19 +486,20 @@ func _on_battle_card_selected(card_name: String, button: Button, hand_title: Lab
 		tip_label.text = "Great! Now place your first card on the board."
 
 
-func _on_battle_board_pressed(cell: Button, position: Vector2i, hand_title: Label) -> void:
+func _on_battle_board_pressed(cell: Button, board_position: Vector2i, hand_title: Label) -> void:
 	if battle_selected_cards.size() < 5:
 		tip_label.text = "Choose all 5 cards first."
 		return
 	if battle_turn >= 5:
 		return
-	if battle_board.has(position):
+	if battle_board.has(board_position):
 		return
 	# Player places a card.
 	var card_name: String = battle_selected_cards[battle_turn]
 	cell.text = "YOU\n" + card_name
+	_add_tutorial_card_art(cell, card_name)
 	cell.disabled = true
-	battle_board[position] = "player"
+	battle_board[board_position] = "player"
 	battle_player_cards += 1
 	battle_turn += 1
 	hand_title.text = (
@@ -493,6 +508,8 @@ func _on_battle_board_pressed(cell: Button, position: Vector2i, hand_title: Labe
 		+ " / 5"
 	)
 	await get_tree().create_timer(0.5).timeout
+	if not is_inside_tree() or current_page != 3:
+		return
 	if battle_turn < 5:
 		create_enemy_response()
 	else:
@@ -504,13 +521,13 @@ func create_enemy_response() -> void:
 	var possible_positions: Array[Vector2i] = []
 	for y in range(3):
 		for x in range(3):
-			var position := Vector2i(x, y)
-			if not battle_board.has(position):
-				possible_positions.append(position)
+			var candidate_position := Vector2i(x, y)
+			if not battle_board.has(candidate_position):
+				possible_positions.append(candidate_position)
 	if possible_positions.is_empty():
 		return
-	var position: Vector2i = possible_positions[0]
-	battle_board[position] = "enemy"
+	var enemy_position: Vector2i = possible_positions[0]
+	battle_board[enemy_position] = "enemy"
 	battle_enemy_cards += 1
 	var board: GridContainer = null
 	for child: Node in example_container.get_children():
@@ -525,11 +542,12 @@ func create_enemy_response() -> void:
 				break
 	if board == null:
 		return
-	var index: int = position.y * 3 + position.x
+	var index: int = enemy_position.y * 3 + enemy_position.x
 	if index < board.get_child_count():
 		var cell: Button = board.get_child(index) as Button
 		if cell != null:
 			cell.text = "ENEMY"
+			_add_tutorial_card_art(cell, "BlackDragon")
 			cell.disabled = true
 	tip_label.text = "The enemy has taken a turn. Your turn!"
 
@@ -552,8 +570,12 @@ func show_tutorial_5() -> void:
 	title_label.text = "YOUR RUN"
 	section_title.text = "5. THE ROGUELITE RUN"
 	description_label.text = (
-		"Your run takes you through different room types. "
-		+ "Click each room to learn what it does."
+		"Your run is a series of connected rooms. Choose an available room to "
+		+ "move forward, and plan around your health and rewards. Combat rooms "
+		+ "start regular fights; Elite rooms contain tougher enemies; Healing "
+		+ "rooms restore health; Card rooms offer card rewards; Buff rooms offer "
+		+ "powerful bonuses; and Boss rooms contain major encounters. Click each "
+		+ "room below to learn what it offers before choosing your route."
 	)
 	visited_rooms = {
 		"combat": false,
@@ -564,7 +586,7 @@ func show_tutorial_5() -> void:
 		"boss": false
 	}
 	create_room_training()
-	tip_label.text = "Visit every room type."
+	tip_label.text = "STEP 1: Click every room type and read its description. Balance risk, rewards, and healing as you plan a route."
 
 
 func create_room_training() -> void:
@@ -651,13 +673,17 @@ func show_tutorial_6() -> void:
 	title_label.text = "DIFFICULTY"
 	section_title.text = "6. DIFFICULTY PROGRESSION"
 	description_label.text = (
-		"Complete each difficulty to unlock the next one. "
-		+ "Click the difficulties in order."
+		"Difficulty determines how challenging a run will be. Easy is a good "
+		+ "starting point while learning the game. Normal increases the challenge, "
+		+ "and Hard is the toughest option. This page demonstrates a progression "
+		+ "sequence: complete the Easy practice step to enable Normal, then complete "
+		+ "Normal to enable Hard. These tutorial buttons demonstrate the sequence; "
+		+ "your actual game may use its own run-completion unlock rules."
 	)
 	tutorial_normal_unlocked = false
 	tutorial_hard_unlocked = false
 	create_difficulty_training()
-	tip_label.text = "Complete EASY first."
+	tip_label.text = "STEP 1: Complete EASY. STEP 2: Select NORMAL when it unlocks. STEP 3: Select HARD after NORMAL."
 
 
 func create_difficulty_training() -> void:
@@ -753,3 +779,55 @@ func _on_skip_pressed() -> void:
 
 func finish_tutorial() -> void:
 	get_tree().change_scene_to_file("res://menus/PreRun.tscn")
+
+
+# Adds real card artwork to tutorial controls while keeping their text and input usable.
+func _add_tutorial_card_art(target: Control, requested_name: String) -> void:
+	if target == null:
+		return
+	var texture: Texture2D = _find_tutorial_card_art(requested_name)
+	if texture == null:
+		return
+	var art := TextureRect.new()
+	art.name = "TutorialCardArtwork"
+	art.texture = texture
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.modulate = Color(1, 1, 1, 0.82)
+	target.add_child(art)
+	# Keep button captions readable above the artwork.
+	if target is Button:
+		(target as Button).add_theme_color_override("font_color", Color(1.0, 0.94, 0.76))
+		(target as Button).add_theme_color_override("font_hover_color", Color.WHITE)
+
+
+func _find_tutorial_card_art(requested_name: String) -> Texture2D:
+	var wanted := requested_name.to_lower()
+	var fallback: Texture2D = null
+	for path: String in CardDatabase.ALL_CARDS:
+		var resource := load(path) as CardData
+		if resource == null or resource.artwork == null:
+			continue
+		if fallback == null:
+			fallback = resource.artwork
+		var card_name := resource.card_name.to_lower()
+		if card_name.contains(wanted) or wanted.contains(card_name):
+			return resource.artwork
+	# Tutorial labels like DRAGON, KNIGHT, MAGE, GOLEM and WOLF may not match
+	# the exact database names, so choose a deterministic valid card texture.
+	var preferred_terms: Array[String] = []
+	match wanted:
+		"dragon": preferred_terms = ["dragon"]
+		"knight": preferred_terms = ["human", "dwarf"]
+		"mage": preferred_terms = ["elf", "angel"]
+		"golem": preferred_terms = ["bulette", "gorgon"]
+		"wolf": preferred_terms = ["wolf", "birds"]
+		"blackdragon": preferred_terms = ["blackdragon", "black dragon"]
+	for term: String in preferred_terms:
+		for path: String in CardDatabase.ALL_CARDS:
+			var resource := load(path) as CardData
+			if resource != null and resource.artwork != null and resource.card_name.to_lower().contains(term):
+				return resource.artwork
+	return fallback

@@ -1,22 +1,20 @@
 extends Control
 
+
 @onready var resume_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResumeButton
 @onready var settings_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SettingsButton
 @onready var return_to_map_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ReturnToMapButton
 @onready var main_menu_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MainMenuButton
-
-@onready var settings_panel: Control = $SettingsPanel
-
 @onready var master_slider: HSlider = $SettingsPanel/Panel/MarginContainer/VBoxContainer/MasterSlider
 @onready var music_slider: HSlider = $SettingsPanel/Panel/MarginContainer/VBoxContainer/MusicSlider
 @onready var sfx_slider: HSlider = $SettingsPanel/Panel/MarginContainer/VBoxContainer/SFXSlider
-
 @onready var fullscreen_check_box: CheckBox = $SettingsPanel/Panel/MarginContainer/VBoxContainer/FullscreenCheckBox
 @onready var resolution_option: OptionButton = $SettingsPanel/Panel/MarginContainer/VBoxContainer/ResolutionOptionButton
 @onready var vsync_check_box: CheckBox = $SettingsPanel/Panel/MarginContainer/VBoxContainer/VSyncCheckBox
-
+@onready var auto_coin_flip_check_box: CheckBox = $SettingsPanel/Panel/MarginContainer/VBoxContainer/AutoCoinFlipCheckBox
 @onready var close_button: Button = $SettingsPanel/Panel/MarginContainer/VBoxContainer/CloseButton
 @onready var reset_button: Button = $SettingsPanel/Panel/MarginContainer/VBoxContainer/ResetButton
+@onready var settings_panel: PanelContainer = $SettingsPanel
 
 var is_paused: bool = false
 
@@ -33,6 +31,7 @@ func _ready() -> void:
 	fullscreen_check_box.toggled.connect(_on_fullscreen_toggled)
 	resolution_option.item_selected.connect(_on_resolution_selected)
 	vsync_check_box.toggled.connect(_on_vsync_toggled)
+	auto_coin_flip_check_box.toggled.connect(_on_auto_coin_flip_toggled)
 	close_button.pressed.connect(_on_settings_close_pressed)
 	reset_button.pressed.connect(_on_settings_reset_pressed)
 	setup_resolution_options()
@@ -117,6 +116,10 @@ func _on_vsync_toggled(enabled: bool) -> void:
 	SettingsManager.set_vsync(enabled)
 
 
+func _on_auto_coin_flip_toggled(enabled: bool) -> void:
+	SettingsManager.set_auto_coin_flip(enabled)
+
+
 func setup_resolution_options() -> void:
 	resolution_option.clear()
 	resolution_option.add_item("1280 x 720")
@@ -131,6 +134,7 @@ func update_settings_ui() -> void:
 	sfx_slider.set_value_no_signal(SettingsManager.sfx_volume)
 	fullscreen_check_box.set_pressed_no_signal(SettingsManager.fullscreen)
 	vsync_check_box.set_pressed_no_signal(SettingsManager.vsync)
+	auto_coin_flip_check_box.set_pressed_no_signal(SettingsManager.auto_coin_flip)
 	var resolutions: Array[Vector2i] = [
 		Vector2i(1280, 720),
 		Vector2i(1152, 648),

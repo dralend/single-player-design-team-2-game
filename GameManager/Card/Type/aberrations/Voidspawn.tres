@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dl1rbxvoe3uyp"]
+
+[ext_resource type="Texture2D" uid="uid://d0jxlrytxewl4" path="res://GameManager/Card/Type/aberrations/art/Voidspawn.png" id="1_4nuqa"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_ebf3q"]
+
+[resource]
+script = ExtResource("2_ebf3q")
+card_name = "Voidspawn"
+artwork = ExtResource("1_4nuqa")
+up = 7
+right = 6
+down = 5
+left = 6
+rare_ability = "null_field"
+rare_description = "Gains +1 attack when attacking from below or either side."
+mythic_ability = "eldritch_overmind"
+mythic_description = "When attacking, gains +2 power. When defending, gains +1 defense."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

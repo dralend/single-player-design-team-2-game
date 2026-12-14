@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://50oysl7sqim3"]
+
+[ext_resource type="Texture2D" uid="uid://b7gfu5hgdrnnq" path="res://GameManager/Card/Type/aberrations/art/eyegazer.png" id="1_nhqk2"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="1_uv0gn"]
+
+[resource]
+script = ExtResource("1_uv0gn")
+card_name = "Eye Tyrant"
+artwork = ExtResource("1_nhqk2")
+up = 7
+right = 6
+down = 5
+left = 6
+rare_ability = "all_seeing_eye"
+rare_description = "Gains +1 attack when attacking from above."
+mythic_ability = "eldritch_overmind"
+mythic_description = "When attacking, gains +2 power. When defending, gains +1 defense."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

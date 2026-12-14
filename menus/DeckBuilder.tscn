@@ -1,6 +1,25 @@
 [gd_scene format=3 uid="uid://pf1clx58yfr0"]
 
 [ext_resource type="Script" uid="uid://cgq7vjskcf85b" path="res://menus/deck_builder.gd" id="1_t7ehn"]
+[ext_resource type="Texture2D" uid="uid://bcihquu6fqx28" path="res://background/parchment_button.png" id="2_35nb4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x8rxp"]
+texture = ExtResource("2_35nb4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xpyw8"]
+texture = ExtResource("2_35nb4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aq0v1"]
+texture = ExtResource("2_35nb4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t7ehn"]
+texture = ExtResource("2_35nb4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_35nb4"]
+texture = ExtResource("2_35nb4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2eggd"]
+texture = ExtResource("2_35nb4")
 
 [node name="DeckBuilder" type="Control" unique_id=1769551298]
 layout_mode = 3
@@ -18,6 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.27022192, 0.27022192, 0.2702219, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1744094237]
 layout_mode = 1
@@ -47,7 +67,11 @@ text = "DECK BUILDER"
 layout_mode = 2
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=1643192740]
+custom_minimum_size = Vector2(60, 50)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_x8rxp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xpyw8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_aq0v1")
 text = "BACK"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=276233036]
@@ -100,7 +124,11 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="SaveDeckButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1859640938]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_t7ehn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_35nb4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2eggd")
 text = "SAVE DECK"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Header/BackButton" to="." method="_on_back_button_pressed"]

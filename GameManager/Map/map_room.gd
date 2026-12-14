@@ -6,6 +6,18 @@ signal room_selected(room: MapRoom)
 var data: RoomData
 
 @onready var room_label: Label = $RoomLabel
+@onready var room_icon: TextureRect = $RoomIcon
+
+const ROOM_ICONS: Dictionary = {
+	RoomData.RoomType.COMBAT: preload("res://assets/run_map_icons/combat.png"),
+	RoomData.RoomType.ELITE: preload("res://assets/run_map_icons/elite.png"),
+	RoomData.RoomType.HEALING: preload("res://assets/run_map_icons/healing.png"),
+	RoomData.RoomType.CARD: preload("res://assets/run_map_icons/card.png"),
+	RoomData.RoomType.ITEM: preload("res://assets/run_map_icons/item.png"),
+	RoomData.RoomType.BUFF: preload("res://assets/run_map_icons/buff.png"),
+	RoomData.RoomType.RANDOM: preload("res://assets/run_map_icons/random.png"),
+	RoomData.RoomType.BOSS: preload("res://assets/run_map_icons/boss.png"),
+}
 
 
 func setup(room_data: RoomData) -> void:
@@ -21,25 +33,15 @@ func setup(room_data: RoomData) -> void:
 func update_visual() -> void:
 	if data == null:
 		return
-	text = ""
-	match data.room_type:
-		RoomData.RoomType.COMBAT:
-			set_room_display("⚔", "Combat")
-		RoomData.RoomType.ELITE:
-			set_room_display("★", "Elite")
-		RoomData.RoomType.HEALING:
-			set_room_display("♥", "Healing")
-		RoomData.RoomType.CARD:
-			set_room_display("♦", "Card")
-		RoomData.RoomType.ITEM:
-			set_room_display("◆", "Item")
-		RoomData.RoomType.BUFF:
-			set_room_display("✦", "Buff")
-		RoomData.RoomType.RANDOM:
-			set_room_display("?", "Random")
-		RoomData.RoomType.BOSS:
-			set_room_display("♛", "Boss")
-			custom_minimum_size = Vector2(100, 100)
+
+	room_icon.texture = ROOM_ICONS.get(data.room_type, ROOM_ICONS[RoomData.RoomType.RANDOM])
+	room_icon.visible = room_icon.texture != null
+	room_label.text = get_room_name()
+	room_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	room_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	room_label.add_theme_font_size_override("font_size", 14)
+
+	custom_minimum_size = Vector2(100, 100)
 	size = custom_minimum_size
 	if data.completed:
 		modulate = Color(0.5, 0.5, 0.5)
@@ -48,15 +50,36 @@ func update_visual() -> void:
 		modulate = Color.WHITE
 		disabled = false
 	else:
-		modulate = Color(0.35, 0.35, 0.35)
+		modulate = Color(0.55, 0.55, 0.55)
 		disabled = true
 
 
+func get_room_name() -> String:
+	if data == null:
+		return "Room"
+	match data.room_type:
+		RoomData.RoomType.COMBAT:
+			return "Combat"
+		RoomData.RoomType.ELITE:
+			return "Elite"
+		RoomData.RoomType.HEALING:
+			return "Healing"
+		RoomData.RoomType.CARD:
+			return "Card"
+		RoomData.RoomType.ITEM:
+			return "Item"
+		RoomData.RoomType.BUFF:
+			return "Buff"
+		RoomData.RoomType.RANDOM:
+			return "Random"
+		RoomData.RoomType.BOSS:
+			return "Boss"
+	return "Room"
+
+
 func set_room_display(symbol: String, room_name: String) -> void:
-	room_label.text = symbol + "\n" + room_name
-	room_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	room_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	room_label.add_theme_font_size_override("font_size", 20)
+	# Compatibility helper for older callers.
+	room_label.text = room_name
 
 
 func get_room_description() -> String:

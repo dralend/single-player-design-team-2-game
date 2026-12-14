@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dcxnp3a5gc488"]
+
+[ext_resource type="Texture2D" uid="uid://c25kk8dknko0d" path="res://GameManager/Card/Type/aberrations/art/Fleshwarped.png" id="1_nje0y"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_3vx7u"]
+
+[resource]
+script = ExtResource("2_3vx7u")
+card_name = "Flesh warped"
+artwork = ExtResource("1_nje0y")
+up = 7
+right = 6
+down = 5
+left = 6
+rare_ability = "mutable_form"
+rare_description = "Gains +1 defense when attacked from the direction with its lowest base value."
+mythic_ability = "eldritch_overmind"
+mythic_description = "When attacking, gains +2 power. When defending, gains +1 defense."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

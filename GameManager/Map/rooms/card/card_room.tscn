@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://dlkyi8cdk2r28"]
 
 [ext_resource type="Script" uid="uid://dpkcyu44wed6d" path="res://GameManager/Map/rooms/card/card_room.gd" id="1_cklaq"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_0btta"]
+[ext_resource type="Texture2D" uid="uid://bcihquu6fqx28" path="res://background/parchment_button.png" id="2_ud2nr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vp83o"]
+texture = ExtResource("2_ud2nr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e2awe"]
+texture = ExtResource("2_ud2nr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lb38e"]
+texture = ExtResource("2_ud2nr")
 
 [node name="CardRoom" type="Control" unique_id=658594926]
 layout_mode = 3
@@ -11,14 +22,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cklaq")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2046198837]
+[node name="Background" type="TextureRect" parent="." unique_id=369362596]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.41215247, 0.41215247, 0.41215247, 1)
+texture = ExtResource("2_0btta")
+expand_mode = 1
 
 [node name="CardChoices" type="HBoxContainer" parent="." unique_id=609046748]
 custom_minimum_size = Vector2(200, 240)
@@ -36,6 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SkipButton" type="Button" parent="." unique_id=585307257]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -48,7 +61,11 @@ offset_right = 21.0
 offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.9607843, 0.87058824, 0.6784314, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_vp83o")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_e2awe")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lb38e")
 text = "Skip"
 
 [node name="TitleLabel" type="Label" parent="." unique_id=1202124869]

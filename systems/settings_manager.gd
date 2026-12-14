@@ -8,6 +8,7 @@ const DEFAULT_SFX_VOLUME := 0.75
 const DEFAULT_FULLSCREEN := false
 const DEFAULT_RESOLUTION := Vector2i(1280, 720)
 const DEFAULT_VSYNC := true
+const DEFAULT_AUTO_COIN_FLIP := false
 
 var master_volume: float = DEFAULT_MASTER_VOLUME
 var music_volume: float = DEFAULT_MUSIC_VOLUME
@@ -16,6 +17,7 @@ var sfx_volume: float = DEFAULT_SFX_VOLUME
 var fullscreen: bool = DEFAULT_FULLSCREEN
 var resolution: Vector2i = DEFAULT_RESOLUTION
 var vsync: bool = DEFAULT_VSYNC
+var auto_coin_flip: bool = DEFAULT_AUTO_COIN_FLIP
 
 
 func _ready() -> void:
@@ -36,6 +38,7 @@ func load_settings() -> void:
 	var saved_height := int(config.get_value("display", "resolution_height", DEFAULT_RESOLUTION.y))
 	resolution = Vector2i(saved_width, saved_height)
 	vsync = bool(config.get_value("display", "vsync", DEFAULT_VSYNC))
+	auto_coin_flip = bool(config.get_value("gameplay", "auto_coin_flip", DEFAULT_AUTO_COIN_FLIP))
 
 
 func save_settings() -> void:
@@ -47,7 +50,13 @@ func save_settings() -> void:
 	config.set_value("display", "resolution_width", resolution.x)
 	config.set_value("display", "resolution_height", resolution.y)
 	config.set_value("display", "vsync", vsync)
+	config.set_value("gameplay", "auto_coin_flip", auto_coin_flip)
 	config.save(SETTINGS_PATH)
+
+
+func set_auto_coin_flip(enabled: bool) -> void:
+	auto_coin_flip = enabled
+	save_settings()
 
 
 func set_master_volume(value: float) -> void:
@@ -120,5 +129,6 @@ func reset_to_defaults() -> void:
 	fullscreen = DEFAULT_FULLSCREEN
 	resolution = DEFAULT_RESOLUTION
 	vsync = DEFAULT_VSYNC
+	auto_coin_flip = DEFAULT_AUTO_COIN_FLIP
 	save_settings()
 	apply_all_settings()

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BuffData" format=3 uid="uid://c8xr7igv5jpr3"]
 
+[ext_resource type="Texture2D" uid="uid://cy6twncg1u0ik" path="res://GameManager/Map/rooms/buff/art/tactical insight 1.png" id="1_ap25m"]
 [ext_resource type="Script" uid="uid://dfcreymgldgpq" path="res://GameManager/Map/rooms/buff/buff_data.gd" id="1_bt7bh"]
 
 [resource]
@@ -7,4 +8,5 @@ script = ExtResource("1_bt7bh")
 buff_id = "tactical_insight"
 buff_name = "Tactical Insight"
 description = "Gain an advantage when choosing your cards for the next combat."
+icon = ExtResource("1_ap25m")
 metadata/_custom_type_script = "uid://dfcreymgldgpq"

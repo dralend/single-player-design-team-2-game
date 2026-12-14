@@ -16,6 +16,7 @@ var encounter_columns_per_act: Array[int] = []
 @onready var connection_lines: MapConnections = $MapScroll/MapPanel/ConnectionLines
 @onready var rooms_container: Control = $MapScroll/MapPanel/Rooms
 @onready var health_label: Label = $RunHUD/VBoxContainer/HBoxContainer/HealthLabel
+@onready var gold_label: Label = $RunHUD/VBoxContainer/GoldLabel
 @onready var health_bar: ProgressBar = $RunHUD/VBoxContainer/HBoxContainer/HealthBar
 
 @onready var map_scroll: ScrollContainer = $MapScroll
@@ -41,6 +42,7 @@ func _ready() -> void:
 	update_map_size()
 	create_map_visuals()
 	update_health_hud()
+	update_gold_hud()
 	await get_tree().process_frame
 	scroll_to_available_column()
 
@@ -365,6 +367,11 @@ func update_health_hud() -> void:
 	health_label.text = ("HP: " + str(RunManager.player_health) + "/" + str(RunManager.player_max_health))
 	health_bar.max_value = RunManager.player_max_health
 	health_bar.value = RunManager.player_health
+
+
+func update_gold_hud() -> void:
+	if gold_label != null:
+		gold_label.text = "GOLD: " + str(RunManager.reward_points)
 
 
 func calculate_run_layout() -> void:

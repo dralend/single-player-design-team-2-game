@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://chas7yi7d2akn"]
+
+[ext_resource type="Texture2D" uid="uid://16lfdw7j8nbj" path="res://GameManager/Card/Type/undead/art/Ghast.png" id="1_rcjln"]
+[ext_resource type="Script" uid="uid://b20o6xviyx7dm" path="res://GameManager/Card/CardData.gd" id="2_oevos"]
+
+[resource]
+script = ExtResource("2_oevos")
+card_name = "Ghast"
+artwork = ExtResource("1_rcjln")
+up = 5
+right = 4
+down = 2
+left = 5
+rare_ability = "grave hunger"
+rare_description = "Gains +1 attack when attacking a card that has already been weakened."
+mythic_ability = "undying return"
+mythic_description = "The first time this card would be captured, it survives the capture attempt."
+metadata/_custom_type_script = "uid://b20o6xviyx7dm"

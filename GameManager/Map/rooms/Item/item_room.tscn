@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmr74fg351k4"]
 
 [ext_resource type="Script" uid="uid://clmubg8srlama" path="res://GameManager/Map/rooms/Item/item_room.gd" id="1_rrogw"]
+[ext_resource type="Texture2D" uid="uid://cuf2umay0yre1" path="res://background/main background.png" id="2_nvs2j"]
 
 [node name="ItemRoom" type="Control" unique_id=1141743362]
 layout_mode = 3
@@ -11,14 +12,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rrogw")
 
-[node name="Background" type="ColorRect" parent="." unique_id=997053219]
+[node name="Background" type="TextureRect" parent="." unique_id=871044709]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.3779188, 0.37791887, 0.37791884, 1)
+texture = ExtResource("2_nvs2j")
+expand_mode = 1
 
 [node name="ItemChoices" type="HBoxContainer" parent="." unique_id=1591199526]
 custom_minimum_size = Vector2(160, 220)
